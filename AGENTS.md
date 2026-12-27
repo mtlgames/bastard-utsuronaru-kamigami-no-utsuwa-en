@@ -11,7 +11,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Extract:  `python -X utf8 tools/extract.py dump` -> script/*.json (never overwrites English; format in `docs/re/text.md`)
 - Warp:     `python -X utf8 tools/debug/warp.py NAME [--cue CUE]` (`list`, `all`; then `warp_report.py`; see `tools/debug/README.md`). Never ask the user to play to a scene.
 - Release:  phase 9 (`tools/release.py`: xdelta against the .bin; never publish without the user)
-- Clean:    `python -X utf8 tools/clean.py`
+- Clean:    `python -X utf8 "$(python tools/skill.py)/scripts/clean.py"`
 
 ## Paths
 - Original disc: `rom/*.bin`, `.cue` (gitignored; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`). Emulator: `tools/pcsx/` (PCSX-Redux nightly 30375.20261106.4 from distrib.app, `fetch_emu.py pcsx`; gitignored). BIOS: `tools/bios/scph5500.bin` (`fetch_emu.py psx-bios`), **required**: the game's text uses the BIOS kanji font. Savestates: `work/states/`.
